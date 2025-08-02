@@ -12,7 +12,17 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "OKFrontMatter"
+            name: "libyaml",
+            dependencies: [],
+            exclude: [
+                "License",
+                "ReadMe.md"
+            ],
+            publicHeadersPath: "./"
+        ),
+        .target(
+            name: "OKFrontMatter",
+            dependencies: ["libyaml"]
         ),
         .testTarget(
             name: "OKFrontMatterTests",
